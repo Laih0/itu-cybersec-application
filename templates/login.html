@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion - TP Sécurité{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>🔐 Connexion</h2>
+        
+        <div class="vulnerability-warning">
+            <h5>⚠️ Vulnérabilités de cette page :</h5>
+            <ul>
+                <li><strong>Injection SQL</strong> - Les champs ne sont pas protégés</li>
+                <li><strong>Force Brute</strong> - Limitation après 5 tentatives par IP</li>
+                <li><strong>Logging</strong> - Toutes les tentatives sont enregistrées</li>
+            </ul>
+        </div>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">Nom d'utilisateur</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+                <div class="form-text">Utilisateurs de test : admin, user1</div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+                <div class="form-text">Mots de passe : admin123, password</div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+        </form>
+        
+        <div class="attack-demo mt-4">
+            <h5>💉 Exemples d'Injection SQL pour l'authentification :</h5>
+            <p><strong>Username :</strong></p>
+            <code>admin' OR '1'='1' --</code><br>
+            <code>admin'; DROP TABLE users; --</code><br>
+            <code>' UNION SELECT 1,2,3 --</code>
+            
+            <p class="mt-3"><strong>Ou dans le mot de passe :</strong></p>
+            <code>anything' OR '1'='1</code>
+        </div>
+        
+        <div class="attack-demo mt-3">
+            <h5>💥 Test de Force Brute :</h5>
+            <p>Essayez de vous connecter plusieurs fois avec de mauvais identifiants pour déclencher la protection anti-force brute.</p>
+            <p><em>Note : Après 5 tentatives échouées en 15 minutes, votre IP sera bloquée pendant 30 minutes.</em></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

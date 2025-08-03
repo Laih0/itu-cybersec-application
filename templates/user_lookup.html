@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Recherche Utilisateur - TP Sécurité{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>👥 Recherche d'Utilisateur</h2>
+        
+        <div class="vulnerability-warning">
+            <h5>⚠️ VULNÉRABILITÉ : Injection SQL</h5>
+            <p>Ce formulaire construit directement la requête SQL sans protection. 
+               Il est possible d'injecter du code SQL malveillant.</p>
+        </div>
+        
+        <form method="POST" class="mb-4">
+            <div class="mb-3">
+                <label for="user_id" class="form-label">ID Utilisateur ou Requête SQL</label>
+                <input type="text" class="form-control" id="user_id" name="user_id" 
+                       placeholder="Ex: 1 ou tentez une injection SQL..." required>
+                <div class="form-text">
+                    Entrez un ID d'utilisateur (1, 2, etc.) ou testez une injection SQL
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Rechercher</button>
+        </form>
+        
+        {% if error %}
+        <div class="alert alert-danger">
+            <h5>❌ Erreur SQL :</h5>
+            <code>{{ error }}</code>
+        </div>
+        {% endif %}
+        
+        {% if results %}
+        <h3>📋 Résultats de la recherche</h3>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom d'utilisateur</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in results %}
+                    <tr>
+                        <td>{{ user[0] }}</td>
+                        <td>{{ user[1] }}</td>
+                        <td>{{ user[2] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="attack-demo">
+            <h5>💉 Exemples d'Injection SQL</h5>
+            
+            <h6>1. Voir tous les utilisateurs :</h6>
+            <code>1 OR 1=1</code><br><br>
+            
+            <h6>2. Union pour extraire des données :</h6>
+            <code>1 UNION SELECT id,username,password FROM users</code><br><br>
+            
+            <h6>3. Extraction de la structure :</h6>
+            <code>1 UNION SELECT 1,name,sql FROM sqlite_master WHERE type='table'</code><br><br>
+            
+            <h6>4. Tentative de suppression :</h6>
+            <code>1; DROP TABLE users; --</code><br><br>
+            
+            <h6>5. Injection basée sur l'erreur :</h6>
+            <code>1 AND (SELECT 1 FROM (SELECT COUNT(*),CONCAT((SELECT username FROM users LIMIT 1),FLOOR(RAND(0)*2))x FROM users GROUP BY x)a)</code>
+        </div>
+        
+        <div class="vulnerability-warning mt-3">
+            <h5>🔍 Analyse de la Vulnérabilité</h5>
+            <p><strong>Code vulnérable :</strong></p>
+            <code>query = f"SELECT * FROM users WHERE id = {user_id}"</code>
+            
+            <p class="mt-3"><strong>Problèmes :</strong></p>
+            <ul>
+                <li>Concaténation directe des inputs</li>
+                <li>Aucune validation des données</li>
+                <li>Pas de requêtes préparées</li>
+                <li>Gestion d'erreur qui expose la structure</li>
+            </ul>
+        </div>
+        
+        <div class="attack-demo mt-3">
+            <h5>🛡️ Comment corriger :</h5>
+            <p><strong>Code sécurisé :</strong></p>
+            <code>
+cursor.execute("SELECT id,username,email FROM users WHERE id = ?", (user_id,))
+            </code>
+            
+            <p class="mt-3"><strong>Améliorations :</strong></p>
+            <ul>
+                <li>Requêtes préparées avec paramètres</li>
+                <li>Validation stricte des inputs</li>
+                <li>Limitation des colonnes retournées</li>
+                <li>Gestion d'erreur sans exposition</li>
+                <li>Logs de sécurité détaillés</li>
+            </ul>
+        </div>
+        
+        <div class="vulnerability-warning mt-3">
+            <h5>⚡ Impact Potentiel</h5>
+            <ul>
+                <li>📊 <strong>Extraction de données</strong> : Tous les utilisateurs, mots de passe</li>
+                <li>🔓 <strong>Contournement d'auth</strong> : Connexion sans mot de passe</li>
+                <li>💥 <strong>Destruction</strong> : Suppression de tables</li>
+                <li>📝 <strong>Modification</strong> : Altération des données</li>
+                <li>🔍 <strong>Reconnaissance</strong> : Structure de la base</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

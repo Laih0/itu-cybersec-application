@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - TP Sécurité{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>🛡️ Travaux Pratiques : Sécurité des Applications</h1>
+        
+        <div class="vulnerability-warning">
+            <h5>⚠️ Application Intentionnellement Vulnérable</h5>
+            <p>Cette application contient des vulnérabilités intentionnelles pour l'apprentissage :</p>
+            <ul>
+                <li><strong>XSS (Cross-Site Scripting)</strong> - Injection de scripts malveillants</li>
+                <li><strong>Injection SQL</strong> - Manipulation de requêtes de base de données</li>
+                <li><strong>Force Brute</strong> - Protection contre les attaques par force brute</li>
+            </ul>
+        </div>
+
+        <h2>📰 Articles Disponibles</h2>
+        {% if articles %}
+            {% for article in articles %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ article[1] }}</h5>
+                    <p class="card-text">{{ article[2][:100] }}...</p>
+                    <p class="card-text"><small class="text-muted">Par {{ article[3] }}</small></p>
+                    <a href="{{ url_for('article_detail', article_id=article[0]) }}" class="btn btn-primary">Lire l'article</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Aucun article disponible.</p>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <h3>🔍 Recherche</h3>
+        <form action="{{ url_for('search') }}" method="GET">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" name="q" placeholder="Rechercher...">
+                <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
+            </div>
+        </form>
+        
+        <div class="attack-demo">
+            <h5>🎯 Exemples d'Attaques XSS</h5>
+            <p><strong>Dans les commentaires, essayez :</strong></p>
+            <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br>
+            <code>&lt;img src=x onerror=alert('XSS')&gt;</code><br>
+            <code>&lt;svg onload=alert('XSS')&gt;</code>
+        </div>
+        
+        <div class="attack-demo mt-3">
+            <h5>💉 Exemples d'Injection SQL</h5>
+            <p><strong>Dans la recherche utilisateur :</strong></p>
+            <code>1 OR 1=1</code><br>
+            <code>1 UNION SELECT 1,username,password FROM users</code><br>
+            <code>1; DROP TABLE users; --</code>
+        </div>
+        
+        <div class="attack-demo mt-3">
+            <h5>💥 Test Force Brute</h5>
+            <p><strong>Testez plusieurs connexions échouées avec :</strong></p>
+            <ul>
+                <li>Username: admin</li>
+                <li>Password: mauvais_mdp</li>
+            </ul>
+            <p><em>Après 5 tentatives, l'IP sera bloquée 30 minutes.</em></p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <h3>📋 Objectifs du TP</h3>
+        <div class="row">
+            <div class="col-md-4">
+                <h5>Partie I - XSS</h5>
+                <ul>
+                    <li>Identifier les vulnérabilités XSS</li>
+                    <li>Voler des cookies de session</li>
+                    <li>Rediriger vers des sites malveillants</li>
+                    <li>Analyser les logs d'attaques</li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Partie II - Injection SQL</h5>
+                <ul>
+                    <li>Exploiter les formulaires vulnérables</li>
+                    <li>Extraire des données sensibles</li>
+                    <li>Contourner l'authentification</li>
+                    <li>Étudier les conséquences</li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Partie III - Force Brute</h5>
+                <ul>
+                    <li>Tester les protections existantes</li>
+                    <li>Analyser les mécanismes de blocage</li>
+                    <li>Étudier les logs de sécurité</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

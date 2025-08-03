@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Logs de Sécurité - TP Sécurité{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2>📊 Logs de Sécurité</h2>
+        
+        <div class="vulnerability-warning">
+            <h5>📝 Analyse des Tentatives d'Attaques</h5>
+            <p>Cette page affiche les logs en temps réel des tentatives d'attaques détectées par l'application.</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>🔍 Logs Récents (50 dernières entrées)</h5>
+                <small class="text-muted">Actualisez la page pour voir les nouvelles entrées</small>
+            </div>
+            <div class="card-body">
+                <div style="max-height: 600px; overflow-y: auto; background-color: #f8f9fa; padding: 15px; border-radius: 5px;">
+                    <pre style="font-size: 12px; line-height: 1.4;">{% for log in logs %}{{ log }}{% endfor %}</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="attack-demo">
+                    <h5>🎯 Patterns XSS Détectés</h5>
+                    <ul>
+                        <li><code>&lt;script</code> - Balises script</li>
+                        <li><code>javascript:</code> - Protocole JavaScript</li>
+                        <li><code>onerror=</code> - Événements d'erreur</li>
+                        <li><code>onload=</code> - Événements de chargement</li>
+                        <li><code>alert(</code> - Fonction d'alerte</li>
+                        <li><code>document.cookie</code> - Accès aux cookies</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="attack-demo">
+                    <h5>💉 Patterns SQL Détectés</h5>
+                    <ul>
+                        <li><code>union</code> - Requêtes UNION</li>
+                        <li><code>select</code> - Requêtes SELECT</li>
+                        <li><code>drop</code> - Suppression de tables</li>
+                        <li><code>delete</code> - Suppression de données</li>
+                        <li><code>update</code> - Modification de données</li>
+                        <li><code>insert</code> - Insertion de données</li>
+                        <li><code>--</code> - Commentaires SQL</li>
+                        <li><code>;</code> - Terminaison de requête</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>🔐 Tentatives de Connexion</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>Toutes les tentatives de connexion sont loggées avec :</p>
+                        <ul>
+                            <li>Adresse IP</li>
+                            <li>Nom d'utilisateur tenté</li>
+                            <li>Timestamp</li>
+                            <li>Succès/Échec</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>🎯 Détection XSS</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>Les commentaires suspects sont détectés :</p>
+                        <ul>
+                            <li>Patterns malveillants</li>
+                            <li>Adresse IP de l'attaquant</li>
+                            <li>Contenu du payload</li>
+                            <li>Contexte d'injection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>💉 Détection SQL</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>Les injections SQL sont tracées :</p>
+                        <ul>
+                            <li>Requête malformée</li>
+                            <li>Pattern d'injection</li>
+                            <li>Erreur générée</li>
+                            <li>Utilisateur concerné</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="vulnerability-warning mt-4">
+            <h5>📈 Exercices d'Analyse</h5>
+            <ol>
+                <li><strong>Générez des attaques</strong> en utilisant les autres pages de l'application</li>
+                <li><strong>Revenez ici</strong> pour observer les logs générés</li>
+                <li><strong>Identifiez les patterns</strong> d'attaques dans les logs</li>
+                <li><strong>Notez les informations</strong> collectées automatiquement</li>
+                <li><strong>Proposez des améliorations</strong> pour la détection</li>
+            </ol>
+        </div>
+        
+        <div class="text-center mt-3">
+            <button onclick="location.reload()" class="btn btn-primary">🔄 Actualiser les Logs</button>
+            <a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">← Retour Admin</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Administration - TP Sécurité{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>⚙️ Panel d'Administration</h2>
+        
+        <div class="vulnerability-warning">
+            <h5>⚠️ Section vulnérable aux injections SQL</h5>
+            <p>Les outils ci-dessous utilisent des requêtes SQL non protégées pour démontrer les vulnérabilités.</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>👥 Recherche d'Utilisateur</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Rechercher un utilisateur par ID (vulnérable aux injections SQL)</p>
+                        <a href="{{ url_for('user_lookup') }}" class="btn btn-primary">Accéder à la recherche</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📊 Logs de Sécurité</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Consulter les logs d'attaques détectées</p>
+                        <a href="{{ url_for('view_logs') }}" class="btn btn-info">Voir les logs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📈 Statistiques de Sécurité</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6>🚫 IPs Bloquées</h6>
+                                <p class="text-danger">
+                                    {% if blocked_ips %}
+                                        {{ blocked_ips|length }} IP(s) actuellement bloquée(s)
+                                    {% else %}
+                                        Aucune IP bloquée
+                                    {% endif %}
+                                </p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>⚠️ Tentatives Échouées</h6>
+                                <p class="text-warning">
+                                    Surveillance active des connexions
+                                </p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>🔍 Détection XSS/SQL</h6>
+                                <p class="text-info">
+                                    Patterns malveillants surveillés
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="attack-demo">
+            <h5>🎯 Objectifs de cette section</h5>
+            <ol>
+                <li><strong>Tester les injections SQL</strong> dans la recherche utilisateur</li>
+                <li><strong>Observer les logs</strong> pour voir les tentatives d'attaques</li>
+                <li><strong>Analyser les mécanismes</strong> de détection mis en place</li>
+                <li><strong>Comprendre l'impact</strong> des vulnérabilités</li>
+            </ol>
+        </div>
+        
+        <div class="vulnerability-warning mt-3">
+            <h5>🛡️ Bonnes Pratiques de Sécurité</h5>
+            <ul>
+                <li><strong>Requêtes préparées</strong> pour éviter les injections SQL</li>
+                <li><strong>Validation côté serveur</strong> de tous les inputs</li>
+                <li><strong>Logging détaillé</strong> des tentatives d'attaques</li>
+                <li><strong>Limitation du taux</strong> de requêtes par IP</li>
+                <li><strong>Principe du moindre privilège</strong> pour les comptes</li>
+            </ul>
+        </div>
+        
+        <div class="attack-demo mt-3">
+            <h5>📚 Ressources Supplémentaires</h5>
+            <ul>
+                <li><a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a></li>
+                <li><a href="https://cheatsheetseries.owasp.org/" target="_blank">OWASP Cheat Sheets</a></li>
+                <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
